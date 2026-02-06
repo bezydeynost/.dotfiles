@@ -3,13 +3,15 @@
 
     // === Startup ===
 spawn-sh-at-startup 		"vicinae server"
-spawn-at-startup        	"noctalia-shell"
+spawn-at-startup        	"dms" "run"
 spawn-at-startup		"/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup		"/usr/lib/xdg-desktop-portal-gnome"
-spawn-at-startup		"nm-applet" "--indicator"
 spawn-at-startup		"flameshot"
+spawn-at-startup		"nm-applet" "--indicator"
 spawn-at-startup		"xwayland-satellite"
 spawn-at-startup		"bash" "-c" "wl-paste --watch cliphist store &"
+spawn-at-startup		"easyeffects"
+spawn-at-startup		"Throne"
 
 config-notification {
     disable-failed
@@ -20,27 +22,28 @@ binds {
     Mod+X			repeat=false { toggle-overview; }
     Mod+MouseBack		repeat=false { toggle-overview; }
     Mod+Shift+Slash		{ show-hotkey-overlay; }
-    Mod+E			hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
-    Mod+Shift+E			hotkey-overlay-title="File Manager: Thunar" { spawn "thunar"; }
-    Mod+W			hotkey-overlay-title="File Manager: Yazi" { spawn "kitty" "-e" "yazi"; }
-    Mod+Shift+Home		hotkey-overlay-title="Hide/Show Bar" { spawn "noctalia-shell" "ipc" "call" "bar" "toggle"; }
-    Mod+Shift+Insert		hotkey-overlay-title="LockScreen" { spawn "noctalia-shell" "ipc" "call" "lockScreen" "toggle"; }
+    Mod+E			hotkey-overlay-title="File Manager: Thunar" { spawn "thunar"; }
+    Mod+Shift+E			hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; } 
+    Mod+W			hotkey-overlay-title="File Manager: Yazi" { spawn "ghostty" "-e" "yazi"; }
+    Mod+Shift+Home		hotkey-overlay-title="Hide/Show Bar" { spawn "dms" "ipc" "call" "bar" "toggle" "name" "Main Bar"; }
+    Mod+Shift+Insert		hotkey-overlay-title="LockScreen" { spawn "dms" "ipc" "call" "lock" "lock"; }
 
 
     // === Application Launchers ===
     Mod+Return			hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+    Mod+T			hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
     Mod+Shift+Return		hotkey-overlay-title="Open Kitty" { spawn "kitty"; }
-    //Mod+D			hotkey-overlay-title="Application Launcher" { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    //Mod+D			hotkey-overlay-title="Application Launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Mod+D			repeat=false { spawn "vicinae" "toggle"; }
     Mod+V			hotkey-overlay-title="Clipboard Manager" repeat=false { spawn "vicinae" "vicinae://extensions/vicinae/clipboard/history"; }
-    Mod+Comma			hotkey-overlay-title="Settings" { spawn "noctalia-shell" "ipc" "call" "settings" "toggle"; }
-    Mod+N			hotkey-overlay-title="Notifications History" { spawn "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
-    Mod+M			hotkey-overlay-title="Task Manager" { spawn "missioncenter"; }
-
+    Mod+Comma			hotkey-overlay-title="Settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Mod+N			hotkey-overlay-title="Notifications History" { spawn "dms" "ipc" "call" "notifications" "toggleHistory"; }
+    //Mod+M			hotkey-overlay-title="Task Manager" { spawn "missioncenter"; }
+    Mod+M			hotkey-overlay-title="Task Manager" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; } 	
+ 
     // === Other Apps ===
-    Mod+Shift+C			{ spawn "hyprpicker" "-a" "$(wl-paste)"; }
-    //Mod+Ctrl+P		{ spawn "waypaper"; }
-    Mod+Ctrl+P			{ spawn "noctalia-shell" "ipc" "call" "wallpaper" "toggle"; }
+    Mod+Shift+C			{ spawn "dms" "ipc" "call" "color-picker" "toggle"; }
+    Mod+Ctrl+P			{ spawn "dms" "ipc" "call" "dankdash" "wallpaper"; }
     Mod+Shift+P			{ spawn-sh "/home/falguren/.config/niri/script/off.sh"; }
 
     // === Security ===
@@ -48,18 +51,16 @@ binds {
     Mod+Shift+Delete		{ spawn "noctalia-shell" "ipc" "call" "sessionMenu" "toggle"; }
 
     // === Audio Controls ===
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "volume" "increase"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "volume" "decrease"; }
-    XF86AudioMute allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "volume" "muteOutput"; }
-    XF86AudioPlay allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "playPause"; }
-    XF86AudioNext allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "previous"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "media" "playPause"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "media" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "media" "previous"; }
 
     // === Brightness Controls ===
-    //XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }
-    //XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
-    XF86HomePage allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }
-    XF86Mail allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
     
     // === Window Management ===
     Mod+Shift+Q			repeat=false { close-window; }
@@ -174,12 +175,28 @@ binds {
     Mod+Shift+Equal		{ set-window-height "+10%"; }
 
     // === Screenshots ===
-    Mod+Shift+Print      	{ screenshot; }
-    Ctrl+Print       		{ screenshot-screen; }
-    Alt+Print			{ screenshot-window; }
-    Mod+Ctrl+Print		{ spawn "flameshot" "gui"; }
+    Mod+Shift+S      		{ screenshot; }
+    Alt+Shift+S       		{ screenshot-screen; }
+    Alt+Ctrl+S			{ screenshot-window; }
+    Mod+Ctrl+S			{ spawn "flameshot" "gui"; }
 
 }
+
+// ────────────── Workspace ──────────────
+// https://yalter.github.io/niri/Configuration%3A-Named-Workspaces.html
+
+workspace "browser" {
+   	open-on-output "DP-1"
+}
+
+workspace "chat" {
+    	open-on-output "DP-1"
+}
+
+workspace "lounge" {
+	open-on-output "DP-1"
+}
+
 	screenshot-path "~/Pictures/Screenshots/Screenshot %d-%m-%y %H-%M-%S.png"
 	prefer-no-csd
 
@@ -304,38 +321,78 @@ gestures {
     }
 }
 
-window-rule { 
-	match app-id="galculator"
-	match app-id="blueman-manager"
-	match app-id="xdg-desktop-portal"
-	match app-id="clipse-gui"
+// Workspace "browser" rules
+
+window-rule {
+	match app-id="zen$" title="^Картинка в картинке$"
+	match title="^Picture-in-Picture$"
 	open-floating true
+	default-floating-position x=32 y=32 relative-to="top-right"
+	//block-out-from "screen-capture"
+	open-focused false
 }
 
 window-rule {
 	match app-id="firefox$" title="^Picture-in-Picture$"
-	match app-id="zen$" title="^Picture-in-Picture$"
 	open-floating true
 }
 
 window-rule {
-	match app-id="Alacritty"
+	match app-id="firefox"
 	match app-id="zen"
+	open-maximized true
+	open-on-workspace "browser"
+}
+
+// Workspace "chat" rules
+
+window-rule {
+	match app-id="discord"
+	match app-id="equibop"
+	open-maximized true
+	open-on-workspace "chat"
+}
+
+window-rule {
+	match app-id="com.ayugram.desktop"
+	match app-id="io.github.kukuruzka165.materialgram"
+	open-maximized true
+	open-on-workspace "chat"
+}
+
+// Lounge
+
+window-rule {
+	match app-id="com.github.th_ch.youtube_music"
+	match app-id="spotify"
+    	open-maximized true
+	open-on-workspace "lounge"
+}
+
+// Etc
+
+window-rule {
+	match app-id="thunar"
+	match app-id="org.gnome.Nautilus"
+	open-floating true
+	default-column-width { fixed 1300; }
+    	default-window-height { fixed 1100; }
+}
+
+window-rule {
+	match app-id="Alacritty"
 	match app-id="kitty"
 	draw-border-with-background false
 }
 
 window-rule {
-	match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
-	default-floating-position x=10 y=10 relative-to="bottom-right"
-	open-focused false
+	match app-id="steam"
+	open-maximized true
 }
 
 window-rule {
-	match app-id="zen$" title="^Картинка в картинке$"
-	open-floating true
-	default-floating-position x=32 y=32 relative-to="top-right"
-	//block-out-from "screen-capture"
+	match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+	default-floating-position x=10 y=10 relative-to="bottom-right"
 	open-focused false
 }
 
@@ -346,15 +403,7 @@ window-rule {
 }
 
 window-rule {
-	match app-id="firefox"
-	match app-id="zen"
-	match app-id="discod"
-	match app-id="steam"
-	open-maximized true
-}
-
-window-rule {
-	geometry-corner-radius 20
+	geometry-corner-radius 12
 	clip-to-geometry true
 }
 
@@ -365,6 +414,18 @@ window-rule {
 	default-window-height { fixed 270; }
 }
 
+window-rule {
+    	match app-id="org.gnome.Calculator"
+	default-column-width { fixed 4; }
+	default-window-height { fixed 4; }
+	open-floating true
+}
+
+window-rule {
+    match app-id=r#"org.quickshell$"#
+    open-floating true
+}
+
 layer-rule {
 	match namespace="waybar"
 	match at-startup=true
@@ -372,10 +433,9 @@ layer-rule {
 }
 
 layer-rule {
-	match namespace="swww-daemon"
 	match namespace="mpvpaper"
 	match namespace="awww-daemon"
-	match namespace="^noctalia-wallpaper*"
+	match namespace="^quickshell$"
 	place-within-backdrop true
 }
 
