@@ -3,7 +3,7 @@
     hostName = "nixos";
     networkmanager.enable = true;
     nftables.enable = true;
-    firewall.enable = true;
+    firewall.enable = false;
     nameservers = [
       "1.1.1.1"
       "1.0.0.1"

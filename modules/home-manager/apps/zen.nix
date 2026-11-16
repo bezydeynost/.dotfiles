@@ -53,14 +53,6 @@
         "599a1599-e6ab-4749-ab22-de533860de2c" # Pimp your PiP
         "81fcd6b3-f014-4796-988f-6c3cb3874db8" # Zen Context Menu
       ];
-
-      settings = {
-        "zen.view.compact.enable-at-startup" = true;
-        "zen.tabs.vertical.right-side" = true;
-        "zen.welcome-screen.seen" = true;
-      };
     };
   };
-  stylix.targets.zen-browser.profileNames = [ "bezydeynost" ];
-  stylix.targets.zen-browser.enable = true;
 }

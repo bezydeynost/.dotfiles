@@ -10,6 +10,7 @@
       openASAR.enable = false;
     };
     config = {
+      enabledThemes = [ "noctalia.theme.css" ];
       autoUpdate = true;
       plugins = {
         clearUrls.enable = true;

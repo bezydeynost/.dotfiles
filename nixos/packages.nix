@@ -14,7 +14,7 @@
     udisks2.enable = true;
     power-profiles-daemon.enable = true;
     upower.enable = true;
-    cloudflare-warp.enable = true;
+    cloudflare-warp.enable = false;
   };
 
   programs = {
@@ -87,6 +87,10 @@
             libsoup_3
             libgpg-error
             zstd
+            json-glib
+            gtk4
+            libadwaita
+            graphene
           ];
       };
     };
@@ -112,10 +116,13 @@
     matugen
     aria2
     bibata-cursors
+    adw-gtk3
+    colloid-icon-theme
+    nwg-look
+    kdePackages.qt6ct
     qbittorrent-enhanced
     bitwarden-desktop
     throne
-    dialect
     mission-center
     pavucontrol # PulseAudio Volume Control
     brightnessctl # Brightness control for laptop
@@ -128,7 +135,6 @@
     gnome-calculator # Calculator
     gpu-screen-recorder-gtk # Fast record video
     telegram-desktop
-    #darktable
     samira
     imgbrd-grabber
     polkit_gnome
@@ -162,6 +168,7 @@
     gnugrep # Поиск в терминале
     rsync # Синхронизация файлов
     bat # Аналог cat с подсветкой синтаксиса
+    jq
     xrandr # Управление мониторами
     xdg-utils # Set of command line tools that assist applications with a variety of desktop integration tasks
     playerctl # Управление медиа. Плей/пауза и тд
@@ -176,7 +183,6 @@
     rocmPackages.clr # Для работы hip?
     rocmPackages.rocm-core
     rocmPackages.rocminfo
-    timer # A "sleep" with progress. Таймер на пельмени "timer 5m"
     fzf # Нечёткий поиск
     killall # Убить процессы. Мем, что в стоке не стоит
     libnotify # Вызов оповещений через "notify-send"
@@ -211,18 +217,15 @@
     chafa
     wooz
     mpvpaper
-    libreoffice-stable # Редактировать документы
-    hunspell # Проверка орфографии для libreoffice
-    hunspellDicts.ru_RU # Словарь для проверки орфографии
-    hunspellDicts.en_US # Словарь для проверки орфографии
+    #libreoffice-stable # Редактировать документы
+    #hunspell # Проверка орфографии для libreoffice
+    #hunspellDicts.ru_RU # Словарь для проверки орфографии
+    #hunspellDicts.en_US # Словарь для проверки орфографии
     yazi # Terminal File manager
     ffmpegthumbnailer # A lightweight video thumbnailer
     webp-pixbuf-loader # .webp support (what's this?)
     gdk-pixbuf.dev # Library for image loading and manipulation
     libwebp # .webp support
-    libavif # AVIF format support
-    libheif # HEIF format support
-    libgsf # .odf support
     libjxl # JPEG-XL format support
     libraw # RAW format support
     librsvg # Small library to render SVG images to Cairo surfaces
@@ -241,25 +244,12 @@
     spirv-cross
     spirv-headers
     spirv-tools
-    vulkan-extension-layer
-    vulkan-headers
-    vulkan-loader
-    vulkan-tools
-    vulkan-tools-lunarg
-    vulkan-utility-libraries
-    vulkan-validation-layers
-    vkdisplayinfo
-    vk-bootstrap
-    dxvk # Чтоб wine игры запускались через vulkan, а не opengl (Direct3D 8/9/10/11)
-    vkd3d # Чтоб wine игры запускались через vulkan, а не opengl (Direct3D 12)
-    vkd3d-proton
     fontconfig
     zlib
-    libva-utils # Проверяет работоспособность VAAPI?
-    clinfo # Проверяет работоспособность OpenCL?
     pamixer # PulseAudio cli (громкость редачу)
-    droidcam
     cargo
+    go
+    gopls
     rust-analyzer
     python313
     glib
@@ -268,9 +258,6 @@
     pciutils
     zenity
     nodejs
-    v2ray # VPN
-    xray # VPN
-    sing-box # VPN
     protols # LSP
     protobuf
     protoc-gen-go

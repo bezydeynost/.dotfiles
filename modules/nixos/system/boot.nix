@@ -19,6 +19,10 @@
       systemd-boot = {
         enable = true;
         editor = false;
+        extraEntries."gentoo.conf" = ''
+          title Gentoo
+          efi /EFI/Gentoo/grubx64.efi
+        '';
       };
       efi.canTouchEfiVariables = true;
       timeout = 2;

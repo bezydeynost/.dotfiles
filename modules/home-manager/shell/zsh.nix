@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -20,46 +21,44 @@
     autosuggestion = {
       enable = true;
       strategy = [
-        "history" # Chooses the most recent match from history.
-        "completion" # Chooses a suggestion based on what tab-completion would suggest. (requires Zsh 3.1 or later)
+        "history"
+        "completion"
       ];
     };
 
     syntaxHighlighting.enable = true;
 
     # Плюс это https://github.com/ohmyzsh/ohmyzsh/wiki/Cheatsheet
-    shellAliases = let
-      flakeDir = "~/.dotfiles";
-    in {
-      rbs = "sudo nixos-rebuild switch --flake ${flakeDir}"; # Применить новый конфиг сразу
-      rbb = "sudo nixos-rebuild boot --flake ${flakeDir}"; # Применить новый конфиг после ребута пк
+    shellAliases =
+      let
+        flakeDir = "~/.dotfiles";
+      in
+      {
+        rbs = "sudo nixos-rebuild switch --flake ${flakeDir}";
+        rbb = "sudo nixos-rebuild boot --flake ${flakeDir}";
+        upd = "sudo nix flake update --flake ${flakeDir}";
 
-      # Обновить все flake inputs до последних версий. Возможно это аналог "sudo pacman -Sy" на Arch Linux
-      # Если после upd дописать название инпута из flake.nix, то обновится только указанный инпут
-      upd = "sudo nix flake update --flake ${flakeDir}";
+        grb = "sudo nix-collect-garbage -d";
 
-      # Garbage collector. Удалить все не используемые пакеты (например после обновы)
-      grb = "sudo nix-collect-garbage -d";
-
-      pkgs = "v ${flakeDir}/nixos/packages.nix";
-      v = "nvim";
-      rm = "rm -i";
-      ls = "eza --icons=auto";
-      ll = "eza -l --icons=auto";
-      la = "eza -la --icons=auto";
-      lt = "eza --tree --icons=auto";
-      llt = "eza -l --tree --icons=auto";
-      y = "yazi";
-      b = "btop";
-      cat = "bat";
-      t = "timer";
-      f = "fastfetch";
-      py = "python";
-      find = "fd";
-      grep = "rg -e";
-      niriconf = "nvim ${flakeDir}/config/niri/config.kdl";
-      flake = "nvim ${flakeDir}/flake.nix";
-    };
+        pkgs = "v ${flakeDir}/nixos/packages.nix";
+        v = "nvim";
+        rm = "rm -i";
+        ls = "eza --icons=auto";
+        ll = "eza -l --icons=auto";
+        la = "eza -la --icons=auto";
+        lt = "eza --tree --icons=auto";
+        llt = "eza -l --tree --icons=auto";
+        y = "yazi";
+        b = "btop";
+        cat = "bat";
+        t = "timer";
+        f = "fastfetch";
+        py = "python";
+        find = "fd";
+        grep = "rg -e";
+        niriconf = "nvim ${flakeDir}/config/niri/config.kdl";
+        flake = "nvim ${flakeDir}/flake.nix";
+      };
 
     history = {
       size = 10000;

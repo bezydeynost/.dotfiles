@@ -1,16 +1,12 @@
-{ lib, ... }: {
+{ ... }: {
   programs.starship = {
     enable = true;
     settings = {
       "$schema" = "https://starship.rs/config-schema.json";
 
-      # Path on top, input below
       format = "$os$username$directory$line_break$character";
       right_format = "$all$cmd_duration$time";
 
-      # Colours are ANSI slots, never hexes: kitty fills them from its DDLC light or dark theme,
-      # so the prompt follows the theme toggle. purple is pink or plum, cyan is rule, and 20 is
-      # natsuki on dark and yuri on light
       character = {
         success_symbol = "[❯](bold purple) ";
         error_symbol = "[❯](bold red) ";
@@ -18,7 +14,7 @@
       };
 
       username = {
-        style_user = "bold 20";
+        style_user = "bold white";
         style_root = "bold red";
         format = "[$user]($style)";
         disabled = false;
