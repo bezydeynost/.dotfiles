@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   services = {
-    desktopManager.plasma6.enable = false;
+    desktopManager.plasma6.enable = true;
+    displayManager.defaultSession = "plasma";
   };
 
   environment.plasma6.excludePackages = with pkgs; [

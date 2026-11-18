@@ -32,7 +32,6 @@
         viewRawVariant.enable = true;
         viewIcons.enable = true;
         volumeBooster.enable = true;
-        whoReacted.enable = true;
         noBlockedMessages.enable = true;
         youtubeAdblock.enable = true;
         fullVcpfp.enable = true;

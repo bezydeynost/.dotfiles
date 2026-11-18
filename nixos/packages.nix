@@ -4,7 +4,9 @@
   ...
 }:
 {
-  imports = [ inputs.freshgram.nixosModules.default ];
+  imports = [
+    inputs.luciole.nixosModules.default
+  ];
 
   services = {
     gvfs.enable = true;
@@ -100,10 +102,13 @@
     niri.enable = true;
     niri.useNautilus = false;
     kdeconnect.enable = true;
+    luciole.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
+    freshgram-latest
     inputs.agenix.packages.${pkgs.system}.default
+    lutris
     vscodium
     helium
     nix-init
@@ -135,7 +140,7 @@
     gnome-calculator # Calculator
     gpu-screen-recorder-gtk # Fast record video
     telegram-desktop
-    samira
+    #samira
     imgbrd-grabber
     polkit_gnome
     kdePackages.okular
@@ -269,6 +274,7 @@
     gnutar # Для .tar?
     p7zip # Это пакет для 7z?
     bzip2 # .bz2 архивы
+    kdePackages.ark
     unar
     pnpm
     python313Packages.pip
