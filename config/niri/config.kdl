@@ -16,7 +16,6 @@
      Mod+E		        	hotkey-overlay-title="File Manager: Dolphin" { spawn "dolphin"; }
      Mod+W		        	hotkey-overlay-title="File Manager: Yazi" { spawn "foot" "-e" "yazi"; }
      Mod+Shift+Home		        hotkey-overlay-title="Hide/Show Bar" { spawn-sh "noctalia msg bar-toggle"; }     
-     Mod+Q              { spawn "lipa"; }
 
      // === Application Launchers ===
      Mod+Return			        hotkey-overlay-title="Open Foot" { spawn "foot"; }
@@ -168,8 +167,6 @@
      Mod+Shift+S      		        { screenshot; }
      Alt+Shift+S       		        { screenshot-screen; }
      Alt+Ctrl+S			        { screenshot-window; }
-     Mod+Ctrl+S			        { spawn "flameshot" "gui"; }
-
  }
 
  // ────────────── Workspace ──────────────
@@ -179,7 +176,6 @@
  	prefer-no-csd
 
  environment {
-        DISPLAY ":0"
  	XDG_CURRENT_DESKTOP "niri"
  	XDG_SESSION_TYPE "wayland"
  	QT_QPA_PLATFORM "wayland"
@@ -218,7 +214,7 @@
  	scale 1.0
  	focus-at-startup
  	position x=0	y=0
- 	//variable-refresh-rate
+ 	variable-refresh-rate
  }
 
  output "HDMI-A-1" {
@@ -413,16 +409,17 @@
  // Blur Options //
  blur {
   passes 2        // more passes = stronger blur (default: 3)
-  offset 3.0      // sample distance per pass (default: 3.0)
-  noise 0.03      // grain overlay (default: 0.02)
-  saturation 1.0  // color saturation boost (default: 1.5)
+  offset 2.5      // sample distance per pass (default: 3.0)
+  noise 0.02      // grain overlay (default: 0.02)
+  saturation 1.5  // color saturation boost (default: 1.5)
 }
 
  window-rule {
         match app-id="^foot$"
         match app-id="^com.mitchellh.ghostty$"
         match app-id="^org.kde.dolphin$"
-        opacity 0.92
+        match app-id="^org.nicotine_plus.Nicotine$"
+        opacity 0.8
         background-effect {
                 blur true
                 xray true
@@ -430,8 +427,8 @@
  }
 
   window-rule {
-        match app-id="^discord$"
-        opacity 0.97
+        match app-id="^io.github.snowy-fluffy.freshgram$"
+        opacity 0.88
         background-effect {
                 blur true
                 xray true
@@ -440,7 +437,7 @@
 
  layer-rule {
   match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-  opacity 0.9
+  opacity 0.85
   background-effect {
     xray false
     blur true
@@ -494,5 +491,7 @@
      }
  }
 
-include "noctalia.kdl"
 
+
+
+include "noctalia.kdl"
