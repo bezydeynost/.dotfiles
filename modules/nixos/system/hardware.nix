@@ -1,33 +1,53 @@
-{ pkgs, ... }: {
-  hardware = {
-    keyboard.qmk.enable = true;
-    amdgpu.overdrive.enable = true;
-    i2c.enable = true;
+{ pkgs, ... }:
+{
+  hardware.cpu.intel.updateMicrocode = true;
+  powerManagement.cpuFreqGovernor = "performance";
+  hardware.enableRedistributableFirmware = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+  hardware.keyboard.qmk.enable = true;
+  hardware.i2c.enable = true;
+  # amdgpu.ppfeaturemask=0xffffffff: без этого LACT не сможет менять
+  # лимит мощности и частоты.
+  hardware.amdgpu.overdrive.enable = true;
 
-    enableRedistributableFirmware = true;
-
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-      extraPackages = with pkgs; [
-        libva
-        libva-vdpau-driver
-        libvdpau-va-gl
-        rocmPackages.clr.icd
-      ];
-    };
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true; # Steam/Proton и 32-битные игры
+    extraPackages = with pkgs; [
+      libva
+      libva-vdpau-driver
+      libvdpau-va-gl
+      rocmPackages.clr.icd
+    ];
   };
 
-  powerManagement.cpuFreqGovernor = "performance";
+  services.lact.enable = true;
 
-  systemd.packages = with pkgs; [ lact ];
-  systemd.services.lactd.enable = true;
-  systemd.services.lact = {
-    description = "LACT daemon";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      ExecStart = "${pkgs.lact}/bin/lact daemon";
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 20;
+    priority = 100;
+  };
+
+  services.fstrim = {
+    enable = true;
+    interval = "weekly";
+  };
+
+  security.rtkit.enable = true;
+
+  services.pulseaudio.enable = false;
+  services.pipewire = {
+    enable = true;
+    alsa = {
+      enable = true;
+      support32Bit = true;
     };
+    pulse.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
@@ -35,7 +55,6 @@
     qmk-udev-rules
     qmk_hid
     via
-    lact
     clinfo
     vulkan-tools
     mesa-demos
@@ -43,34 +62,31 @@
 
   services.udev.packages = [
     (pkgs.writeTextDir "etc/udev/rules.d/61-no-fake-gamepad.rules" ''
+      # CIDOO QK75 — System Control (фейковый джойстик)
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="30cc", ENV{ID_INPUT_JOYSTICK}=="1", OWNER="root", GROUP="root", MODE="0600"
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="30cc", ENV{ID_INPUT_JOYSTICK}=="1", ENV{ID_INPUT_JOYSTICK}=""
+
+      # VXE R1 SE+ (донгл) — интерфейсы с ABS-осями
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", ENV{ID_INPUT_JOYSTICK}=="1", OWNER="root", GROUP="root", MODE="0600"
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", ENV{ID_INPUT_JOYSTICK}=="1", ENV{ID_INPUT_JOYSTICK}=""
     '')
   ];
 
   services.udev.extraRules = ''
-    # CIDOO QK75
+    # CIDOO QK75: hidraw для VIA/QMK (HWID сохранён)
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="30cc", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
 
-    # Донгл VXE R1 SE+
+    # VXE R1 SE+ (донгл): hidraw для фирменной утилиты (HWID сохранён)
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
+
+    # Реальные джойстики/геймпады (Xbox, DualSense, Logitech и т.д.):
+    # доступ текущему пользователю сессии. Фейковые устройства выше уже
+    # лишены ID_INPUT_JOYSTICK и под это правило не попадают.
+    SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}=="1", MODE="0660", GROUP="input", TAG+="uaccess"
+
+    # Шаблон под конкретный джойстик, если понадобится:
+    # SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="YYYY", MODE="0660", GROUP="input", TAG+="uaccess"
   '';
-
-  security.rtkit.enable = true;
-
-  services = {
-    pulseaudio.enable = false;
-    pipewire = {
-      enable = true;
-      alsa = {
-        enable = true;
-        support32Bit = true;
-      };
-      pulse.enable = true;
-    };
-  };
 
   fileSystems = {
     "/mnt/HDD1" = {
@@ -82,11 +98,13 @@
         "nosuid"
         "nodev"
         "nofail"
-        "x-gvfs-show"
         "noauto"
+        "x-gvfs-show"
         "x-systemd.automount"
+        "x-systemd.idle-timeout=600"
       ];
     };
+
     "/mnt/HDD2" = {
       device = "/dev/disk/by-uuid/2f934d2b-ad39-46c8-a4ce-ea6a6b6e1912";
       fsType = "ext4";
@@ -96,9 +114,10 @@
         "nosuid"
         "nodev"
         "nofail"
-        "x-gvfs-show"
         "noauto"
+        "x-gvfs-show"
         "x-systemd.automount"
+        "x-systemd.idle-timeout=600"
       ];
     };
   };
