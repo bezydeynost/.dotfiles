@@ -41,13 +41,9 @@
     scx-loader = {
       enable = true;
       config = {
-        default_sched = "scx_cosmos";
+        default_sched = "scx_lavd";
         default_mode = "Auto";
       };
-    };
-    fstrim = {
-      enable = true;
-      interval = "weekly";
     };
   };
 
@@ -82,17 +78,6 @@
 
   security.polkit = {
     enable = true;
-  };
-
-  hardware.bluetooth = {
-    enable = true;
-  };
-
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 20;
-    priority = 100;
   };
 
   system.stateVersion = "26.11";
