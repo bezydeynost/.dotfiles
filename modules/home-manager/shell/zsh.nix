@@ -38,7 +38,7 @@
         rbb = "sudo nixos-rebuild boot --flake ${flakeDir}";
         upd = "sudo nix flake update --flake ${flakeDir}";
 
-        grb = "sudo nix-collect-garbage -d";
+        nixgrb = "sudo nix-collect-garbage -d";
 
         pkgs = "v ${flakeDir}/nixos/packages.nix";
         v = "nvim";
@@ -51,11 +51,9 @@
         y = "yazi";
         b = "btop";
         cat = "bat";
-        t = "timer";
         f = "fastfetch";
         py = "python";
         find = "fd";
-        grep = "rg -e";
         niriconf = "nvim ${flakeDir}/config/niri/config.kdl";
         flake = "nvim ${flakeDir}/flake.nix";
       };
@@ -94,6 +92,8 @@
       ];
     };
   };
+
+  home.sessionPath = [ "$HOME/.local/bin" ];
 
   home.packages = with pkgs; [
     zsh-you-should-use # Напомнит, если у написанной команды есть алиас

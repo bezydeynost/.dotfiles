@@ -21,15 +21,11 @@
         y = "yazi";
         b = "btop";
         cat = "bat";
-        t = "timer";
         f = "fastfetch";
         py = "python";
         find = "fd";
         niriconf = "nvim ${flakeDir}/config/niri/config.kdl";
         flake = "nvim ${flakeDir}/flake.nix";
-        warp-on = "warp-cli connect";
-        warp-off = "warp-cli disconnect";
-        warp-status = "warp-cli status";
       };
 
     plugins = [

@@ -7,7 +7,7 @@ let
   username = "bezydeynost";
 in
 {
-  programs.fish.enable = true;
+  programs.zsh.enable = true;
   users.users.${username} = {
     isNormalUser = true;
     description = username;
@@ -23,7 +23,7 @@ in
       "adbusers"
       "plugdev"
     ];
-    shell = pkgs.fishMinimal;
+    shell = pkgs.zsh;
     hashedPasswordFile = config.age.secrets."password".path;
   };
 }

@@ -16,7 +16,6 @@
     udisks2.enable = true;
     power-profiles-daemon.enable = true;
     upower.enable = true;
-    cloudflare-warp.enable = false;
   };
 
   programs = {
@@ -109,16 +108,19 @@
     freshgram-latest
     inputs.agenix.packages.${pkgs.system}.default
     lutris
+    tauon
     vscodium
     helium
     nix-init
     opencode
-    antigravity-cli
+    codex
+    inputs.koala-clash.packages.x86_64-linux.default
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.pano-scrobbler-flake.packages.${system}.default
     nicotine-plus
     onlyoffice-desktopeditors
     matugen
+    pear-desktop
     aria2
     bibata-cursors
     adw-gtk3
@@ -128,19 +130,16 @@
     qbittorrent-enhanced
     bitwarden-desktop
     throne
-    mission-center
     pavucontrol # PulseAudio Volume Control
     brightnessctl # Brightness control for laptop
     gparted # Форматирование дисков
     localsend # Кидать файлы
-    pear-desktop
     spotify
     micro # Terminal text editor
     parabolic # Frontend yt-dlp
     gnome-calculator # Calculator
     gpu-screen-recorder-gtk # Fast record video
     telegram-desktop
-    #samira
     imgbrd-grabber
     polkit_gnome
     kdePackages.okular
@@ -154,6 +153,7 @@
     git-lfs
     gh
     nixfmt
+    webkitgtk_6_0
     statix
     gcc
     lazygit
@@ -215,7 +215,7 @@
     microfetch # I use nixos btw
     fastfetch
     nix-melt
-    nur.repos.zerozawa.mikusays
+    #nur.repos.zerozawa.mikusays
     xhost
     scrcpy
     opus-tools
@@ -267,7 +267,7 @@
     protobuf
     protoc-gen-go
     protoc-gen-go-grpc
-    #ventoy-full-gtk
+    ventoy-full-gtk
     zip # Архивировать
     unzip # Разархивировать
     unrar # Разархивировать
@@ -287,7 +287,7 @@
   ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "ventoy-gtk3-1.1.12"
+    "ventoy-gtk3-1.1.18"
     "electron-39.8.10"
   ];
 }

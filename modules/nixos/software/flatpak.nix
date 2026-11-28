@@ -10,7 +10,6 @@
     };
     packages = [
       "org.freedownloadmanager.Manager"
-      "com.github.taiko2k.tauonmb"
       "ru.linux_gaming.PortProton"
     ];
   };

@@ -2,6 +2,7 @@
   imports = [
     ./login-manager.nix
     ./kde.nix
-    ./umbriel.nix
+    #./umbriel.nix
+    #./dux
   ];
 }

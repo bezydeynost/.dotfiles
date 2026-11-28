@@ -9,13 +9,11 @@
   };
   hardware.keyboard.qmk.enable = true;
   hardware.i2c.enable = true;
-  # amdgpu.ppfeaturemask=0xffffffff: без этого LACT не сможет менять
-  # лимит мощности и частоты.
   hardware.amdgpu.overdrive.enable = true;
 
   hardware.graphics = {
     enable = true;
-    enable32Bit = true; # Steam/Proton и 32-битные игры
+    enable32Bit = true;
     extraPackages = with pkgs; [
       libva
       libva-vdpau-driver
@@ -73,15 +71,12 @@
   ];
 
   services.udev.extraRules = ''
-    # CIDOO QK75: hidraw для VIA/QMK (HWID сохранён)
+    # CIDOO QK75: hidraw для VIA/QMK
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="30cc", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
 
-    # VXE R1 SE+ (донгл): hidraw для фирменной утилиты (HWID сохранён)
+    # VXE R1 SE+: hidraw для утилиты
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
 
-    # Реальные джойстики/геймпады (Xbox, DualSense, Logitech и т.д.):
-    # доступ текущему пользователю сессии. Фейковые устройства выше уже
-    # лишены ID_INPUT_JOYSTICK и под это правило не попадают.
     SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}=="1", MODE="0660", GROUP="input", TAG+="uaccess"
 
     # Шаблон под конкретный джойстик, если понадобится:

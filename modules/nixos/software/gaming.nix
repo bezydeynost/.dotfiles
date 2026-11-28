@@ -5,7 +5,6 @@
       protontricks.enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
-      extraCompatPackages = [ pkgs.proton-cachyos_x86_64_v3 ];
       localNetworkGameTransfers.openFirewall = true;
       fontPackages = with pkgs; [ liberation_ttf ];
     };

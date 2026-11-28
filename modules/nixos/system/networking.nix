@@ -10,10 +10,7 @@
     ];
   };
 
-  programs.happ = {
-    enable = true;
-    tunMode.enable = true;
-  };
+  programs.koala-clash.enable = false;
 
   programs.throne = {
     enable = true;

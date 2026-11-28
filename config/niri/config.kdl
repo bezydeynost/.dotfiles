@@ -13,7 +13,7 @@
      Mod+X		        	repeat=false { toggle-overview; }
      Mod+MouseBack	        	repeat=false { toggle-overview; }
      Mod+Shift+Slash		        { show-hotkey-overlay; }
-     Mod+E		        	hotkey-overlay-title="File Manager: Dolphin" { spawn "dolphin"; }
+     Mod+E		        	hotkey-overlay-title="File Manager: Dolphin" { spawn "luciole"; }
      Mod+W		        	hotkey-overlay-title="File Manager: Yazi" { spawn "foot" "-e" "yazi"; }
      Mod+Shift+Home		        hotkey-overlay-title="Hide/Show Bar" { spawn-sh "noctalia msg bar-toggle"; }     
 
@@ -214,7 +214,7 @@
  	scale 1.0
  	focus-at-startup
  	position x=0	y=0
- 	variable-refresh-rate
+ //	variable-refresh-rate
  }
 
  output "HDMI-A-1" {
@@ -352,10 +352,9 @@
  // music
 
  window-rule {
- 	match app-id="com.github.th_ch.youtube_music"
  	match app-id="spotify"
-        match app-id="tauonmb"
-        open-maximized true
+  match app-id="tauonmb"
+  open-maximized true
  }
 
  // Etc

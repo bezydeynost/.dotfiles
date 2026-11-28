@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-    happ-nix.url = "github:d4hl/happ-nix";
+    koala-clash.url = "github:endotrizine/koala-clash-nix";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -14,8 +14,6 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     freshgram.url = "git+https://relay.ngit.dev/npub18eectrgnhcmmp6e0ec6sp3scf4mvs8nh4vk9pxq5hhsuej9y7qrsrv9dm4/freshgram-flake.git?ref=main";
-
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     agenix = {
       url = "github:ryantm/agenix";
@@ -53,7 +51,7 @@
 
     proxy-suite = {
       url = "github:FUFSoB/proxy-suite-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     pano-scrobbler-flake = {
@@ -87,9 +85,7 @@
       home-manager,
       nur,
       chaotic,
-      nix-cachyos-kernel,
       helium-flake,
-      happ-nix,
       ...
     }@inputs:
     let
@@ -110,13 +106,12 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/configuration.nix
-            happ-nix.nixosModules.default
             nur.modules.nixos.default
             chaotic.nixosModules.default
+            inputs.koala-clash.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               nixpkgs.overlays = [
-                nix-cachyos-kernel.overlays.pinned
                 helium-flake.overlays.default
               ];
               home-manager = {

@@ -4,26 +4,11 @@
   ...
 }:
 {
-  nix.settings = {
-    substituters = [
-      "https://cache.lantian.pub/lantian"
-      "https://cache.xinux.uz"
-    ];
-    trusted-public-keys = [
-      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-      "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
-    ];
-  };
-
   boot = {
     loader = {
       systemd-boot = {
         enable = true;
         editor = false;
-        extraEntries."gentoo.conf" = ''
-          title Gentoo
-          efi /EFI/Gentoo/grubx64.efi
-        '';
       };
       efi.canTouchEfiVariables = true;
       timeout = 2;
@@ -31,7 +16,7 @@
 
     tmp.cleanOnBoot = true;
 
-    kernelPackages = pkgs.linuxPackages_zen;
+    kernelPackages = pkgs.linuxPackages_cachyos;
 
     extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
 
@@ -41,7 +26,6 @@
     ];
 
     extraModprobeConfig = ''
-      # Виртуальная камера OBS Studio.
       options v4l2loopback exclusive_caps=1 devices=1 video_nr=1 card_label="Virtual Camera"
     '';
 

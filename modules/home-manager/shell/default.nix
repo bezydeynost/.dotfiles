@@ -7,7 +7,7 @@
     ./starship.nix
     ./ripgrep.nix
     ./zoxide.nix
-    ./fish.nix
+    ./zsh.nix
     ./ssh.nix
   ];
 }
