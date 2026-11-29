@@ -10,7 +10,7 @@
     ];
   };
 
-  programs.koala-clash.enable = false;
+  programs.koala-clash.enable = true;
 
   programs.throne = {
     enable = true;
@@ -18,5 +18,11 @@
       enable = true;
       setuid = true;
     };
+  };
+
+  services.zapret-discord-youtube = {
+    enable = true;
+    configName = "general(ALT13)";
+    gameFilter = "null";
   };
 }

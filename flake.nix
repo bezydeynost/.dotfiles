@@ -49,11 +49,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    proxy-suite = {
-      url = "github:FUFSoB/proxy-suite-flake";
-      #inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     pano-scrobbler-flake = {
       url = "github:kawaiiDango/pano-scrobbler-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,6 +71,8 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
   };
 
   outputs =
@@ -86,6 +83,7 @@
       nur,
       chaotic,
       helium-flake,
+      zapret-discord-youtube,
       ...
     }@inputs:
     let
@@ -109,6 +107,7 @@
             nur.modules.nixos.default
             chaotic.nixosModules.default
             inputs.koala-clash.nixosModules.default
+            zapret-discord-youtube.nixosModules.withTestTools
             home-manager.nixosModules.home-manager
             {
               nixpkgs.overlays = [

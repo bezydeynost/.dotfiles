@@ -54,6 +54,7 @@
         kdePackages.qtsvg
         kdePackages.qtimageformats
         libxkbcommon
+        wayland
         libX11
         libXext
         libXrandr
@@ -99,10 +100,17 @@
     obs-studio.enableVirtualCamera = true;
 
     niri.enable = true;
-    niri.useNautilus = false;
     kdeconnect.enable = true;
     luciole.enable = true;
   };
+
+  environment.sessionVariables = {
+    XKB_CONFIG_ROOT = "${pkgs.xkeyboard-config}/share/X11/xkb";
+  };
+
+  systemd.tmpfiles.rules = [
+    "L+ /usr/share/X11/xkb - - - - ${pkgs.xkeyboard-config}/share/X11/xkb"
+  ];
 
   environment.systemPackages = with pkgs; [
     freshgram-latest
@@ -123,7 +131,7 @@
     pear-desktop
     aria2
     bibata-cursors
-    adw-gtk3
+    #adw-gtk3
     colloid-icon-theme
     nwg-look
     kdePackages.qt6ct

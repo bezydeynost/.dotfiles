@@ -115,5 +115,21 @@
         "x-systemd.idle-timeout=600"
       ];
     };
+
+    "/mnt/SSD" = {
+      device = "/dev/disk/by-uuid/4de9ac9a-a5d1-4876-a2ca-d5a019b6da16";
+      fsType = "ext4";
+      options = [
+        "defaults"
+        "noatime"
+        "nosuid"
+        "nodev"
+        "nofail"
+        "noauto"
+        "x-gvfs-show"
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=600"
+      ];
+    };
   };
 }
