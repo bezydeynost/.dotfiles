@@ -1,0 +1,22 @@
+{pkgs, ...}: {
+  virtualisation = {
+    docker = {
+      enable = true;
+      rootless = {
+        enable = true;
+      };
+    };
+
+    waydroid.enable = false;
+
+    spiceUSBRedirection.enable = true;
+
+    libvirtd = {
+      # https://nixos.wiki/wiki/Libvirt
+      enable = true;
+    };
+  };
+
+  # Network autostart - `virsh net-autostart default` в терминале
+  programs.virt-manager.enable = true; # https://nixos.wiki/wiki/Virt-manager
+}
