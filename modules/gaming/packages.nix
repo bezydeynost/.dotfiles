@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     steam-run
     mangohud
@@ -9,5 +9,6 @@
     faugus-launcher
     protonplus
     portprotonqt
+    lutris
   ];
 }

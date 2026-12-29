@@ -1,13 +1,22 @@
-{ pkgs, ... }: {
+{
+  pkgs,
+  inputs,
+  ...
+}:
+{
+  environment.localBinInPath = true;
   environment.systemPackages = with pkgs; [
     eza
+    matugen
+    inputs.ragenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    xwayland
+    xwayland-satellite
     fd
     fzf
     ripgrep
     bat
     zoxide
     starship
-    tree
     jq
     yq
     yazi
@@ -19,7 +28,6 @@
     trash-cli
     killall
     libnotify
-    lm_sensors
     pciutils
     usbutils
     udiskie
@@ -27,7 +35,6 @@
     ncdu
     man
     tldr
-    wev
     ripdrag
 
     wget
@@ -45,12 +52,9 @@
     yt-dlp
     gallery-dl
     ffmpeg_7
-    svt-av1
     opus-tools
     imagemagick
-    vips
     mediainfo
-    v4l-utils
     android-tools
     #better-adb-sync
     scrcpy
@@ -101,27 +105,12 @@
     nil
     nix-init
     nix-melt
-    codex
-    protobuf
-    protols
-    protoc-gen-go
-    protoc-gen-go-grpc
-    fsautocomplete
     dotnet-sdk_10
-    dotnet-sdk_11
-    mono
-    global
-    fpc
-    miller
-    glslang
-    spirv-cross
-    spirv-headers
-    spirv-tools
-
     fastfetch
     microfetch
     chafa
     btop
+    polkit_gnome
   ];
 
   hjem.users.bezydeynost.packages = with pkgs; [
@@ -130,4 +119,9 @@
     nix-zsh-completions
     zsh-abbr
   ];
+
+  hjem.users.bezydeynost.xdg.config.files."fd/ignore".text = ''
+    .git/
+    *.bak
+  '';
 }

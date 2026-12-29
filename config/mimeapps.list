@@ -1,0 +1,111 @@
+[Default Applications]
+# Web
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+x-scheme-handler/about=helium.desktop
+x-scheme-handler/unknown=helium.desktop
+text/html=helium.desktop
+application/xhtml+xml=helium.desktop
+
+# Folders
+inode/directory=dev.noctalia.luciole.desktop
+
+# Text and code
+text/plain=micro.desktop
+text/markdown=micro.desktop
+text/x-markdown=micro.desktop
+text/english=org.neovim.nvim.desktop
+text/x-makefile=org.neovim.nvim.desktop
+text/x-c=org.neovim.nvim.desktop
+text/x-chdr=org.neovim.nvim.desktop
+text/x-csrc=org.neovim.nvim.desktop
+text/x-c++=org.neovim.nvim.desktop
+text/x-c++hdr=org.neovim.nvim.desktop
+text/x-c++src=org.neovim.nvim.desktop
+text/x-java=org.neovim.nvim.desktop
+text/x-moc=org.neovim.nvim.desktop
+text/x-pascal=org.neovim.nvim.desktop
+text/x-tcl=org.neovim.nvim.desktop
+text/x-tex=org.neovim.nvim.desktop
+application/x-shellscript=org.neovim.nvim.desktop
+text/x-shellscript=org.neovim.nvim.desktop
+text/x-python=org.neovim.nvim.desktop
+text/x-rust=org.neovim.nvim.desktop
+text/x-nix=org.neovim.nvim.desktop
+text/x-kdl=org.neovim.nvim.desktop
+
+# PDF and office documents
+application/pdf=onlyoffice-desktopeditors.desktop
+application/x-gzpdf=onlyoffice-desktopeditors.desktop
+application/x-bzpdf=onlyoffice-desktopeditors.desktop
+application/msword=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=onlyoffice-desktopeditors.desktop
+application/vnd.oasis.opendocument.text=onlyoffice-desktopeditors.desktop
+application/vnd.oasis.opendocument.spreadsheet=onlyoffice-desktopeditors.desktop
+application/vnd.oasis.opendocument.presentation=onlyoffice-desktopeditors.desktop
+application/rtf=onlyoffice-desktopeditors.desktop
+text/csv=onlyoffice-desktopeditors.desktop
+
+# Images
+image/apng=org.gnome.Loupe.desktop
+image/avif=org.gnome.Loupe.desktop
+image/bmp=org.gnome.Loupe.desktop
+image/gif=org.gnome.Loupe.desktop
+image/heic=org.gnome.Loupe.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/jxl=org.gnome.Loupe.desktop
+image/png=org.gnome.Loupe.desktop
+image/svg+xml=org.gnome.Loupe.desktop
+image/tiff=org.gnome.Loupe.desktop
+image/webp=org.gnome.Loupe.desktop
+
+# Video and audio
+video/mp4=mpv.desktop
+video/x-matroska=mpv.desktop
+video/webm=mpv.desktop
+video/quicktime=mpv.desktop
+video/mpeg=mpv.desktop
+video/x-msvideo=mpv.desktop
+video/ogg=mpv.desktop
+video/x-ms-wmv=mpv.desktop
+audio/aac=tauonmb.desktop
+audio/flac=tauonmb.desktop
+audio/mp4=tauonmb.desktop
+audio/mpeg=tauonmb.desktop
+audio/ogg=tauonmb.desktop
+audio/opus=tauonmb.desktop
+audio/wav=tauonmb.desktop
+audio/x-wav=tauonmb.desktop
+
+# Archives
+application/zip=org.kde.ark.desktop
+application/x-7z-compressed=org.kde.ark.desktop
+application/vnd.rar=org.kde.ark.desktop
+application/x-tar=org.kde.ark.desktop
+application/gzip=org.kde.ark.desktop
+application/x-xz=org.kde.ark.desktop
+application/zstd=org.kde.ark.desktop
+
+# Torrents
+application/x-bittorrent=org.qbittorrent.qBittorrent.desktop
+x-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop
+
+# Application links
+x-scheme-handler/tg=io.github.snowy-fluffy.freshgram.desktop
+x-scheme-handler/tonsite=io.github.snowy-fluffy.freshgram.desktop
+x-scheme-handler/ton=org.telegram.desktop.desktop
+x-scheme-handler/spotify=spotify.desktop
+x-scheme-handler/discord=com.discord.libdiscord.desktop
+x-scheme-handler/steam=steam.desktop
+x-scheme-handler/steamlink=steam.desktop
+x-scheme-handler/lutris=net.lutris.Lutris.desktop
+application/x-lutris=net.lutris.Lutris.desktop
+x-scheme-handler/obsidian=md.obsidian.Obsidian.desktop
+
+[Added Associations]
+x-scheme-handler/tg=io.github.snowy-fluffy.freshgram.desktop;
+x-scheme-handler/tonsite=io.github.snowy-fluffy.freshgram.desktop;
+x-scheme-handler/ton=org.telegram.desktop.desktop;
+x-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop;

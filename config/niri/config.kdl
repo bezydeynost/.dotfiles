@@ -15,13 +15,13 @@
      Mod+MouseBack	        	repeat=false { toggle-overview; }
      Mod+Shift+Slash		        { show-hotkey-overlay; }
      Mod+E		        	hotkey-overlay-title="File Manager: Dolphin" { spawn "luciole"; }
-     Mod+W		        	hotkey-overlay-title="File Manager: Yazi" { spawn "foot" "-e" "yazi"; }
+     Mod+W		        	hotkey-overlay-title="File Manager: Yazi" { spawn "ghostty" "-e" "yazi"; }
      Mod+Shift+Home		        hotkey-overlay-title="Hide/Show Bar" { spawn-sh "noctalia msg bar-toggle"; }     
 
      // === Application Launchers ===
-     Mod+Return			        hotkey-overlay-title="Open Foot" { spawn "foot"; }
-     Mod+T			        hotkey-overlay-title="Open Foot" { spawn "foot"; }
-     Mod+Shift+Return		        hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+     Mod+Return			        hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+     Mod+T			        hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+      Mod+Shift+Return		        hotkey-overlay-title="Open Foot" { spawn "foot"; }
      Mod+D			        hotkey-overlay-title="Application Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }     
      Mod+V		        	hotkey-overlay-title="Clipboard Manager" repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }     
      Mod+Period	       	        	hotkey-overlay-title="Settings" { spawn-sh "noctalia msg settings-toggle"; }   
@@ -419,7 +419,6 @@
 }
 
  window-rule {
-        match app-id="^foot$"
         match app-id="^com.mitchellh.ghostty$"
         match app-id="^org.kde.dolphin$"
         match app-id="^org.nicotine_plus.Nicotine$"
@@ -499,10 +498,6 @@
 
 
 
-
-
-// Managed by the Noctalia cursor plugin - edits here are overwritten.
-include "cursor.kdl"
 
 
 include "noctalia.kdl"

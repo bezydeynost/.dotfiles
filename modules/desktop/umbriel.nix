@@ -101,7 +101,7 @@
       animation.layers.enabled = false;
 
       keybinds = {
-        "Mod+Return" = "spawn foot";
+        "Mod+Return" = "spawn ghostty";
         "Mod+E" = "spawn dolphin";
         "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
         "Mod+Shift+V" = "spawn noctalia msg panel-toggle clipboard";

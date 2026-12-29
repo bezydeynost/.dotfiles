@@ -1,7 +1,11 @@
-{config, ...}: let
+{ config, ... }:
+let
   home = config.users.users.bezydeynost.home;
-  flakeDir = "${home}/.dotfiles/nix";
-in {
+  flakeDir = "${home}/.dotfiles";
+in
+{
+  hjem.users.bezydeynost.files.".zshrc".text = "";
+
   programs = {
     zsh = {
       enable = true;
@@ -52,9 +56,12 @@ in {
         b = "btop";
         cat = "bat";
         f = "fastfetch";
+        flake = "nvim ${flakeDir}/flake.nix";
         py = "python";
         find = "fd";
         niriconf = "nvim ${flakeDir}/config/niri/config.kdl";
+        pkgs = "nvim ${flakeDir}/modules/apps/packages.nix";
+        pkgs-cli = "nvim ${flakeDir}/modules/cli/packages.nix";
       };
 
       interactiveShellInit = ''
