@@ -4,7 +4,7 @@
     package = pkgs.gitMinimal;
     config = {
       user = {
-        name = "bezydeynost";
+        name = "falguren";
         email = "120014445+bezydeynost@users.noreply.github.com";
       };
     };
