@@ -2,7 +2,6 @@
   imports = [
     ./bat.nix
     ./git.nix
-    ./helix.nix
     ./nh.nix
     ./opencode.nix
     ./packages.nix
@@ -10,6 +9,6 @@
     ./ssh.nix
     ./starship.nix
     ./zoxide.nix
-    ./zsh.nix
+    ./fish.nix
   ];
 }

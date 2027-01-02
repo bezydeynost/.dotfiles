@@ -1,0 +1,10 @@
+# Managed by the Noctalia cursor plugin - edits here are overwritten.
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+hide_when_typing = false
+hide_timeout_ms = 0
+
+[environment]
+XCURSOR_THEME = "Bibata-Modern-Ice"
+XCURSOR_SIZE = "24"

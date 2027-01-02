@@ -3,7 +3,6 @@
  spawn-at-startup                       "wl-paste" "--type" "text" "--watch" "cliphist" "store"
  spawn-at-startup                       "wl-paste" "--type" "image" "--watch" "cliphist" "store"
  spawn-at-startup	        	"xwayland-satellite"
- spawn-at-startup 			"/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1"
 
  config-notification {
      disable-failed
@@ -21,7 +20,7 @@
      // === Application Launchers ===
      Mod+Return			        hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
      Mod+T			        hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
-      Mod+Shift+Return		        hotkey-overlay-title="Open Foot" { spawn "foot"; }
+      Mod+Shift+Return		        hotkey-overlay-title="Open Rio" { spawn "rio"; }
      Mod+D			        hotkey-overlay-title="Application Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }     
      Mod+V		        	hotkey-overlay-title="Clipboard Manager" repeat=false { spawn-sh "noctalia msg panel-toggle clipboard"; }     
      Mod+Period	       	        	hotkey-overlay-title="Settings" { spawn-sh "noctalia msg settings-toggle"; }   
@@ -420,6 +419,7 @@
 
  window-rule {
         match app-id="^com.mitchellh.ghostty$"
+        match app-id="^rio$"
         match app-id="^org.kde.dolphin$"
         match app-id="^org.nicotine_plus.Nicotine$"
         opacity 0.8

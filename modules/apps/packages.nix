@@ -21,7 +21,9 @@
 
   environment.systemPackages = with pkgs; [
     freshgram-latest
+    rust-rover
     tauon
+    fooyin
     inputs.pano-scrobbler-flake.packages.${pkgs.stdenv.hostPlatform.system}.default
     vscodium
     helium
@@ -37,6 +39,7 @@
     kdePackages.okular
     kdePackages.kdenlive
     kdePackages.ark
+    kdePackages.dolphin
     ventoy-full-gtk
     zenity
     mpv

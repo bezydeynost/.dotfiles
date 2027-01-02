@@ -13,7 +13,7 @@
       "i2c"
       "adbusers"
     ];
-    shell = config.programs.zsh.package;
+    shell = config.programs.fish.package;
     hashedPasswordFile = config.age.secrets."password".path;
   };
 }

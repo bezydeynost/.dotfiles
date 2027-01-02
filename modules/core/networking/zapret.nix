@@ -5,7 +5,7 @@
 
   services.zapret-discord-youtube = {
     enable = true;
-    configName = "general (ALT13)";
+    configName = "general (ALT7)";
     gameFilter = "null";
   };
 }

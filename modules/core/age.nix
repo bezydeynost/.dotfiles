@@ -1,15 +1,9 @@
-{inputs, ...}: {
-  imports = [inputs.ragenix.nixosModules.default];
+{ inputs, ... }: {
+  imports = [ inputs.ragenix.nixosModules.default ];
 
   age = {
-    identityPaths = ["/etc/agenix/id_ed25519"];
+    identityPaths = [ "/etc/agenix/id_ed25519" ];
     secrets = {
-      "tg-ws-proxy" = {
-        file = ../../secrets/tg-ws-proxy.age;
-        owner = "root";
-        group = "root";
-        mode = "0400";
-      };
       "password" = {
         file = ../../secrets/password.age;
         owner = "root";

@@ -5,10 +5,8 @@
     wineWow64Packages.stable
     winetricks
     protontricks
-    goverlay
     faugus-launcher
     protonplus
     portprotonqt
-    lutris
   ];
 }

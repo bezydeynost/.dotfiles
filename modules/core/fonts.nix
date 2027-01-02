@@ -1,22 +1,26 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   fonts = {
     fontDir.enable = true;
     packages = with pkgs; [
-      adwaita-fonts
       noto-fonts
-      noto-fonts-cjk-serif
       noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
       noto-fonts-color-emoji
-      noto-fonts-monochrome-emoji
       nerd-fonts.jetbrains-mono
-      nerd-fonts.noto
-      nerd-fonts.symbols-only
-      nerd-fonts.caskaydia-mono
       corefonts
       liberation_ttf
       dejavu_fonts
-      google-fonts
     ];
+
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+        serif = [ "Noto Serif" ];
+        sansSerif = [ "Noto Sans" ];
+        monospace = [ "JetBrainsMono Nerd Font" ];
+        emoji = [ "Noto Color Emoji" ];
+      };
+    };
   };
 
   #systemd.user.services.sync-fonts = {

@@ -7,6 +7,7 @@
   environment.localBinInPath = true;
   environment.systemPackages = with pkgs; [
     eza
+    rustup
     matugen
     inputs.ragenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     xwayland
@@ -69,12 +70,9 @@
     nvtop
     amdgpu_top
     icoextract
-    rocmPackages.rocm-smi
     rocmPackages.rocblas
     rocmPackages.hipblas
     rocmPackages.clr
-    rocmPackages.rocm-core
-    rocmPackages.rocminfo
     ddcutil
     ddcutil-service
     gpu-screen-recorder
@@ -94,6 +92,7 @@
     gopls
     cargo
     rust-analyzer
+    rustup
     rustfmt
     ruff
     kdlfmt
@@ -107,17 +106,8 @@
     nix-melt
     dotnet-sdk_10
     fastfetch
-    microfetch
     chafa
     btop
-    polkit_gnome
-  ];
-
-  hjem.users.bezydeynost.packages = with pkgs; [
-    zsh-you-should-use
-    zsh-nix-shell
-    nix-zsh-completions
-    zsh-abbr
   ];
 
   hjem.users.bezydeynost.xdg.config.files."fd/ignore".text = ''

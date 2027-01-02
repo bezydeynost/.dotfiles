@@ -78,29 +78,33 @@
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
   };
 
-  outputs = inputs @ {nixpkgs, ...}: let
-    mkHost = host:
-      nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/${host}
-          inputs.nur.modules.nixos.default
-          inputs.chaotic.nixosModules.default
-          inputs.hjem.nixosModules.default
-          {
-            nixpkgs = {
-              config.allowUnfree = true;
-              overlays = [
-                (import ./overlays {inherit inputs;})
-                inputs.nix-cachyos-kernel.overlays.pinned
-              ];
-            };
-          }
-        ];
+  outputs =
+    inputs@{ nixpkgs, ... }:
+    let
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${host}
+            inputs.nur.modules.nixos.default
+            inputs.chaotic.nixosModules.default
+            inputs.hjem.nixosModules.default
+            {
+              nixpkgs = {
+                config.allowUnfree = true;
+                overlays = [
+                  (import ./overlays { inherit inputs; })
+                  inputs.nix-cachyos-kernel.overlays.pinned
+                ];
+              };
+            }
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        cv02 = mkHost "cv02";
       };
-  in {
-    nixosConfigurations = {
-      cv02 = mkHost "cv02";
     };
-  };
 }
